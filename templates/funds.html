@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from 'macros.html' import metric with context %}{% block content %}
+<h1>Fondos</h1><p class="muted">Dinero reservado para el negocio. Los saldos se mantienen entre meses.</p>
+<div class="metrics">{{metric('Fondo para gastos',b[0],'purple')}}{{metric('Fondo de inversión',b[1],'cyan')}}</div>
+<div class="fund-grid"><section><h2>Fondo para gastos</h2><p class="muted">Filamentos, insumos, mantenimiento y compras generales.</p><div class="actions"><a class="button" href="/mov/general">Registrar compra</a><a class="button secondary" href="/mov/general?category=Filamentos">Comprar filamento</a><a class="button secondary" href="/mov/aporte_oper">Registrar aporte</a></div></section><section><h2>Fondo de inversión</h2><p class="muted">Nuevas impresoras y crecimiento de 3D.IEGO.</p><div class="actions"><a class="button" href="/mov/inversion">Compras de inversión</a><a class="button secondary" href="/mov/aporte_inv">Registrar aporte</a></div></section></div>
+<section><h2>Transferencias entre fondos</h2><div class="actions"><a class="button secondary" href="/mov/traspaso_oi">Gastos → inversión</a><a class="button secondary" href="/mov/traspaso_io">Inversión → gastos</a></div></section>
+{% endblock %}

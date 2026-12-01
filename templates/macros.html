@@ -1,0 +1,5 @@
+{% macro token() %}<input type="hidden" name="csrf" value="{{csrf}}">{% endmacro %}
+{% macro delete(table,id) %}<form method="post" action="{{url_for('delete',table=table,i=id)}}" data-delete class="inline">{{token()}}<input type="hidden" name="back" value="{{request.full_path if request.query_string else request.path}}"><button class="danger">Eliminar</button></form>{% endmacro %}
+{% macro metric(label,value,cls='') %}<div class="metric"><small>{{label}}</small><strong class="{{cls}}">{{value|money}}</strong></div>{% endmacro %}
+
+{% macro period_filter(month) %}<form method="get" class="period-filter"><label>Mes y año<input type="month" name="month" value="{{month if month!='all' else ''}}" required></label><button class="secondary">Consultar</button><a class="button secondary" href="{{request.path}}">Mes actual</a><a class="button secondary {{'selected-filter' if month=='all' else ''}}" href="{{request.path}}?month=all">Todos</a></form>{% endmacro %}
